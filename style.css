@@ -1,0 +1,481 @@
+/* Core Structural Tokens & Themes Matrix */
+:root {
+    --bg-main: #000000;
+    --panel-glass: rgba(15, 15, 20, 0.7);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-primary: #ffffff;
+    --text-secondary: #8e8e93;
+    --accent-gradient: linear-gradient(135deg, #ff304f 0%, #ff52a2 40%, #b32bf9 75%, #6722f6 100%);
+    --neon-pink: #ff52a2;
+    --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+    --blur-strength: 20px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.light-mode {
+    --bg-main: #fbfbfd;
+    --panel-glass: rgba(255, 255, 255, 0.75);
+    --border-glass: rgba(0, 0, 0, 0.06);
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --card-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Global Elements Hardware-Optimization Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Custom Scrollbar Properties mapping */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--border-glass);
+    border-radius: 10px;
+}
+
+/* Base Level Glassmorphism Structure Definition */
+.glass-panel {
+    background: var(--panel-glass);
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--border-glass);
+}
+
+/* Application SPA Frame Manager */
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    background: var(--bg-main);
+    transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hidden { display: none !important; }
+
+/* Desktop Navigation Control Headers */
+.app-header {
+    height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+}
+
+.brand-logo {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.scroll-container {
+    flex: 1;
+    margin-top: 60px;
+    margin-bottom: calc(65px + var(--safe-bottom));
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Global Bottom Navigation Shell Component */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(65px + var(--safe-bottom));
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: var(--safe-bottom);
+    z-index: 100;
+    border-radius: 24px 24px 0 0;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+    padding: 14px;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s;
+}
+
+.nav-item.active {
+    color: var(--neon-pink);
+    transform: scale(1.2) translateY(-2px);
+}
+
+/* Authentication Interface View Panels */
+#auth-view {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at top right, rgba(179,43,249,0.15), transparent 40%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 35px 30px;
+    border-radius: 28px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 15px 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s;
+}
+
+.form-group input:focus {
+    border-color: var(--neon-pink);
+}
+
+.gradient-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.gradient-btn:active { transform: scale(0.98); }
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--neon-pink);
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+/* Subviews Animation & Layer Foundations */
+.subview {
+    width: 100%;
+    animation: subviewEnter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes subviewEnter {
+    from { opacity: 0; transform: scale(0.97) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Stories Component Module */
+.stories-tray {
+    display: flex;
+    padding: 15px;
+    gap: 15px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-glass);
+}
+.stories-tray::-webkit-scrollbar { display: none; }
+
+.story-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-secondary);
+    min-width: 65px;
+}
+
+.story-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: var(--accent-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.story-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #000;
+}
+
+/* Dynamic Feed Stream Post Elements Matrix */
+.post-element {
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+}
+
+@media(min-width: 480px) {
+    .post-element {
+        border-radius: 20px;
+        border: 1px solid var(--border-glass);
+        width: 95%;
+        margin: 15px auto;
+    }
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    justify-content: space-between;
+}
+
+.post-creator-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post-creator-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.verification-badge {
+    color: #0095f6;
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+.post-media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: #050505;
+}
+
+.post-media-frame img, .post-media-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-actions-panel {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-size: 22px;
+}
+
+.action-cluster-left {
+    display: flex;
+    gap: 20px;
+}
+
+.action-cluster-left i, .post-actions-panel > i {
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.fa-heart.liked {
+    color: #ff304f;
+    animation: heartBeat 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+.post-details-block {
+    padding: 0 16px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.post-metric-likes {
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Explore Layout Core Engine */
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 5px;
+}
+
+.grid-item-media {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+}
+
+.grid-item-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.grid-item-media:hover img { transform: scale(1.05); }
+
+/* System Skeleton Loader Components */
+.post-skeleton {
+    width: 100%;
+    height: 400px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.sk-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px;}
+.sk-circle { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+.sk-line { width: 120px; height: 14px; background: rgba(255,255,255,0.05); border-radius: 4px; }
+.sk-media { width: 100%; height: 280px; background: rgba(255,255,255,0.03); border-radius: 12px; }
+
+/* Real-Time Platform Dialog Modals */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px;
+    padding: 24px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-btn { background: none; border: none; color: var(--text-primary); font-size: 26px; cursor: pointer; }
+
+.dropzone-area {
+    border: 2px dashed var(--border-glass);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.01);
+}
+
+.post-preview { width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; }
+
+/* Global System Layer Loaders */
+.screen-loader {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.screen-loader.fade-out { opacity: 0; visibility: hidden; }
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid rgba(255,255,255,0.05);
+    border-top-color: var(--neon-pink);
+    border-radius: 50%;
+    animation: spinning 0.8s linear infinite;
+    margin: 20px auto 0;
+}
+
+@keyframes spinning { to { transform: rotate(360deg); } }
+
+/* Toast Notification Engines */
+.toast-container {
+    position: fixed;
+    top: calc(20px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 11000;
+    width: 90%;
+    max-width: 350px;
+}
+
+.toast {
+    background: rgba(20, 20, 25, 0.9);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: toastSlide 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toastSlide { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

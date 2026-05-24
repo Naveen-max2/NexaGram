@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NexaGram | 2026 Platform</title>
+    <!-- Premium Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Global Layout Toast Layer -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Screen Shield Spinner Loader -->
+    <div id="screen-loader" class="screen-loader">
+        <div class="nexagram-logo-anim">
+            <i class="fa-brands fa-instagram gradient-text"></i>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- View Engine 1: Authentication Portal Layout -->
+    <div id="auth-view" class="view active-view">
+        <div class="auth-card glass-panel">
+            <h1 class="brand-logo gradient-text">NexaGram</h1>
+            <p class="auth-subtitle">Step into the future of social fabrics.</p>
+            
+            <form id="auth-form">
+                <div class="form-group signup-only hidden">
+                    <input type="text" id="auth-username" placeholder="Username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="auth-email" placeholder="Email Address" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="auth-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="gradient-btn">Sign In</button>
+            </form>
+
+            <div class="auth-switch">
+                <span id="auth-switch-text">New to NexaGram?</span>
+                <button id="auth-toggle-btn" class="link-btn">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Engine 2: Core Native Application Frame -->
+    <div id="app-shell" class="view hidden">
+        <!-- Persistent Top Navigation Bar -->
+        <header class="app-header glass-panel">
+            <h1 class="brand-logo gradient-text">NexaGram</h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="nav-chat-btn" class="icon-btn" data-target="chat-subview"><i class="fa-regular fa-paper-plane"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Dynamic Scroll Canvas Area -->
+        <main id="main-content" class="scroll-container">
+            
+            <!-- Feed Subview Dashboard -->
+            <section id="feed-subview" class="subview active-subview">
+                <!-- Stories Module Tray Container -->
+                <div class="stories-tray glass-panel">
+                    <div class="story-wrapper add-story">
+                        <div class="story-ring"><img id="user-current-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Self Headshot"></div>
+                        <span>Your Story</span>
+                    </div>
+                    <div id="stories-dynamic-container" class="stories-flex">
+                        <!-- Instantiated Stories Inject Here -->
+                    </div>
+                </div>
+
+                <!-- Main Context Feed Stream Matrix -->
+                <div id="feed-posts-container">
+                    <!-- Skeleton Loader Default Layout -->
+                    <div class="post-skeleton glass-panel">
+                        <div class="sk-header"><div class="sk-circle"></div><div class="sk-line"></div></div>
+                        <div class="sk-media"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search & Grid Discovery Subview -->
+            <section id="search-subview" class="subview hidden">
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search accounts, tags, trends...">
+                </div>
+                <div id="explore-grid" class="explore-grid">
+                    <!-- Dynamic Discovery Panels -->
+                </div>
+            </section>
+
+            <!-- Reels Vertical Scroll View -->
+            <section id="reels-subview" class="subview hidden reels-container">
+                <!-- Programmatically generated Reels stream here -->
+            </section>
+
+            <!-- Personalized User Profile Dashboard -->
+            <section id="profile-subview" class="subview hidden">
+                <div class="profile-header glass-panel">
+                    <div class="profile-main-row">
+                        <div class="profile-avatar-container">
+                            <img id="profile-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Profile Picture">
+                            <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
+                            <label for="avatar-file-input" class="avatar-edit-overlay"><i class="fa-solid fa-camera"></i></label>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-box"><strong id="stat-posts">0</strong><span>posts</span></div>
+                            <div class="stat-box"><strong id="stat-followers">4.8k</strong><span>followers</span></div>
+                            <div class="stat-box"><strong id="stat-following">392</strong><span>following</span></div>
+                        </div>
+                    </div>
+                    <div class="profile-bio-block">
+                        <h2 id="profile-username-display" class="profile-name">username <i class="fa-solid fa-circle-check verification-badge"></i></h2>
+                        <p id="profile-bio-text">Developing glassmorphic platforms in 2026. Design meets database runtime architecture. ✨</p>
+                        <button id="logout-btn" class="secondary-btn">Sign Out Account</button>
+                    </div>
+                </div>
+                <div class="profile-tabs">
+                    <button class="tab-btn active"><i class="fa-solid fa-grid-3x3"></i></button>
+                    <button class="tab-btn"><i class="fa-solid fa-clapperboard"></i></button>
+                </div>
+                <div id="profile-grid" class="explore-grid"></div>
+            </section>
+
+            <!-- Real-Time Chat Engine Subview Container -->
+            <section id="chat-subview" class="subview hidden">
+                <div class="chat-container glass-panel">
+                    <div id="chat-messages-box" class="chat-messages"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chat-input-field" placeholder="Send real-time encrypted message...">
+                        <button id="chat-send-btn" class="icon-btn gradient-text"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Global Persistent App Bottom Navigation Interface -->
+        <nav class="bottom-nav glass-panel">
+            <button class="nav-item active" data-target="feed-subview"><i class="fa-solid fa-house"></i></button>
+            <button class="nav-item" data-target="search-subview"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="nav-item open-upload-modal" id="trigger-upload-btn"><i class="fa-regular fa-square-plus"></i></button>
+            <button class="nav-item" data-target="reels-subview"><i class="fa-solid fa-clapperboard"></i></button>
+            <button class="nav-item" data-target="profile-subview"><i class="fa-regular fa-user"></i></button>
+        </nav>
+    </div>
+
+    <!-- Data Broadcast Uplink Modal Layout Container -->
+    <div id="upload-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Broadcast New Media</h3>
+                <button id="close-upload-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dropzone-area" id="dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                    <p>Select digital asset streams to publish</p>
+                    <input type="file" id="post-file-input" accept="image/*,video/*" class="hidden">
+                    <img id="post-preview-img" class="hidden post-preview" alt="Uplink configuration asset">
+                </div>
+                <div class="form-group margin-t-20">
+                    <textarea id="post-caption" placeholder="Compose context captions, inject tags #2026..."></textarea>
+                </div>
+                <button id="submit-post-btn" class="gradient-btn">Launch Broadcast</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Module Loading Routing Sequences -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
